@@ -114,7 +114,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section">
       <div className="features-head">
-        <span className="eyebrow">Get In Touch</span>
+        <span className="eyebrow" style={{ color: '#000', fontWeight: 700, background: '#fff' }}>Get In Touch</span>
         <h2 className="title">Contact Us</h2>
         <div className="title-bar" />
         <p className="subtitle">We are happy to help you plan your trip. Call, write or message us any time.</p>

@@ -32,7 +32,13 @@ export default function Pricing() {
           <p className="tnc">*T&amp;C Apply</p>
         </div>
 
-        <img src="/images/poster.jpg" alt="Explore Kalimpong poster" className="poster" />
+        <div className="poster-wrap">
+          <p className="badge">
+            <span className="badge-dot" /> Grand Opening • 31st December 2026
+          </p>
+          <img src="/images/poster.jpg" alt="Explore Kalimpong poster" className="poster" />
+          <a href="#booking" className="btn price-btn">Book Now →</a>
+        </div>
       </div>
     </section>
   )

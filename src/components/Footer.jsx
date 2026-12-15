@@ -20,6 +20,43 @@ function WhatsAppIcon() {
   )
 }
 
+// Line icons for the contact column (24×24)
+const fcIcons = {
+  phone: (
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z" />
+  ),
+  landline: (
+    <>
+      {/* handset */}
+      <path d="M3 8.5C3 6 7 4 12 4s9 2 9 4.5v1a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1V8.5h-9v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+      {/* base */}
+      <path d="M7.5 12.5h9l2.8 7a1 1 0 0 1-.9 1.5H5.6a1 1 0 0 1-.9-1.5z" />
+      {/* dial */}
+      <circle cx="12" cy="16.5" r="2" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 6-10 7L2 6" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </>
+  ),
+}
+
+function FcIcon({ name }) {
+  return (
+    <svg className="fc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {fcIcons[name]}
+    </svg>
+  )
+}
+
 export default function Footer() {
   const year = new Date().getFullYear()
 
@@ -77,21 +114,33 @@ export default function Footer() {
             <h4>Get in Touch</h4>
             <ul className="footer-contact">
               <li>
-                <span className="fc-label">Phone</span>
-                <a href={tel(site.phone1)}>{site.phone1}</a>
-                <a href={tel(site.phone2)}>{site.phone2}</a>
+                <FcIcon name="phone" />
+                <div>
+                  <span className="fc-label">Phone</span>
+                  <a href={tel(site.phone1)}>{site.phone1}</a>
+                  <a href={tel(site.phone2)}>{site.phone2}</a>
+                </div>
               </li>
               <li>
-                <span className="fc-label">Landline</span>
-                <a href={tel(site.landline)}>{site.landline}</a>
+                <FcIcon name="landline" />
+                <div>
+                  <span className="fc-label">Landline</span>
+                  <a href={tel(site.landline)}>{site.landline}</a>
+                </div>
               </li>
               <li>
-                <span className="fc-label">Email</span>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <FcIcon name="mail" />
+                <div>
+                  <span className="fc-label">Email</span>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </div>
               </li>
               <li>
-                <span className="fc-label">Office</span>
-                <span>{site.office}</span>
+                <FcIcon name="pin" />
+                <div>
+                  <span className="fc-label">Office</span>
+                  <span>{site.office}</span>
+                </div>
               </li>
             </ul>
           </div>

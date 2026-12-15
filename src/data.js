@@ -5,6 +5,7 @@ export const site = {
   brand: 'Pinenpick',
   homestay: 'New Rishap Inn Homestay',
   location: 'Kalimpong District, West Bengal',
+  contactPerson: 'Sanju Talukdar',
   price: 1499,
   phone1: '+91 93396 27157',
   phone2: '+91 89816 67186',
@@ -12,6 +13,10 @@ export const site = {
   whatsapp: '919339627157', // country code + number, no spaces or +
   email: 'pinenpick@gmail.com',
   office: 'Dumdum Junction, Kolkata – 700030',
+  // Social links: replace '#' with your page addresses
+  facebook: '#',
+  instagram: '#',
+  youtube: '#',
 }
 
 export const features = [

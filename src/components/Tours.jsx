@@ -2,7 +2,7 @@ import { tours, site } from '../data'
 
 export default function Tours() {
   return (
-    <section id="tours" className="section tours-section">
+    <section id="tours" className="section tours-section" style={{ background: '#c7d1d7' }}>
       <div className="features-head">
         <span className="eyebrow">Our Travel Desk</span>
         <h2 className="title">Tour &amp; Travels</h2>

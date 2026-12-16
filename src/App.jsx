@@ -1,4 +1,4 @@
-import Navbar from './components/Navbar'
+import Navbar, { PackageNavbar } from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Features from './components/Features'
@@ -57,7 +57,12 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
+      {/* package pages get their own navbar */}
+      {path.startsWith('/package/') || path === '/checkout' ? (
+        <PackageNavbar pkg={props.pkg ?? new URLSearchParams(window.location.search).get('pkg')} />
+      ) : (
+        <Navbar />
+      )}
       <Page {...props} />
       <Footer />
     </>

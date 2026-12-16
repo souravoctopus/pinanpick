@@ -36,12 +36,16 @@ export default function PackageList({ pkg: pkgSlug }) {
 
   const [min, max] = range
 
+  // search text from the navbar, e.g. /package/couple?q=lava
+  const query = (new URLSearchParams(window.location.search).get('q') ?? '').trim().toLowerCase()
+
   const trips = useMemo(
     () =>
       (pkg?.trips ?? [])
         .filter((t) => t.price >= applied[0] && t.price <= applied[1])
+        .filter((t) => !query || t.name.toLowerCase().includes(query))
         .sort(sorters[sort]),
-    [pkg, applied, sort]
+    [pkg, applied, sort, query]
   )
 
   if (!pkg) {
@@ -160,8 +164,12 @@ export default function PackageList({ pkg: pkgSlug }) {
 
           {trips.length === 0 ? (
             <p className="cp-empty">
-              No packages in this price range.{' '}
-              <button type="button" className="cp-clear" onClick={clearAll}>Clear filters</button>
+              {query ? `No packages match "${query}".` : 'No packages in this price range.'}{' '}
+              {query ? (
+                <a href={`/package/${pkg.slug}`} className="cp-clear">Clear search</a>
+              ) : (
+                <button type="button" className="cp-clear" onClick={clearAll}>Clear filters</button>
+              )}
             </p>
           ) : (
             <div className="cp-grid">

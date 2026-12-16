@@ -181,6 +181,112 @@ a {
   color: var(--navy);
 }
 
+/* ===== Package pages navbar (/package/...) ===== */
+.pkg-navbar {
+  gap: 24px;
+}
+
+.pkg-search {
+  flex: 1;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe3ea;
+  border-radius: 999px;
+  background: #f7f8fa;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pkg-search:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(30, 138, 46, 0.12);
+  background: #fff;
+}
+
+.pkg-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--navy);
+  outline: none;
+}
+
+.pkg-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 42px;
+  border: none;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+}
+
+.pkg-search button:hover {
+  background: var(--green-dark);
+}
+
+.pkg-search svg,
+.pkg-nav-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pkg-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pkg-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #e2e6ee;
+  color: var(--navy);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.pkg-nav-icon:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* phones: search drops to its own row under the logo */
+@media (max-width: 768px) {
+  .pkg-navbar {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .pkg-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  /* make room for the taller two-row navbar */
+  .pkg-navbar ~ .cp-page,
+  .pkg-navbar ~ .tp-page,
+  .pkg-navbar ~ .co-page {
+    padding-top: 150px;
+  }
+}
+
 /* ===== Hero ===== */
 .hero {
   min-height: 100vh;

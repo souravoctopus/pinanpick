@@ -13,8 +13,8 @@ export default function Package() {
       <div className="pkg-grid">
         {packages.map((p, i) => (
           <a
-            key={p.name}
-            href={p.link || '#booking'}
+            key={p.slug}
+            href={`/package/${p.slug}`}
             className="pkg-card"
             style={{ '--i': i }}
             title={p.name}

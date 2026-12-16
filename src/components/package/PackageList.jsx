@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { coupleTrips } from '../../data'
+import { findPackage } from '../../data'
 
 // Slider limits for the price filter
 const PRICE_MIN = 0
@@ -24,7 +24,10 @@ function HeartIcon() {
   )
 }
 
-export default function Couple() {
+// One package page, e.g. /package/couple or /package/family
+export default function PackageList({ pkg: pkgSlug }) {
+  const pkg = findPackage(pkgSlug)
+
   // range the slider shows, and the range actually applied to the list
   const [range, setRange] = useState([PRICE_MIN, PRICE_MAX])
   const [applied, setApplied] = useState([PRICE_MIN, PRICE_MAX])
@@ -35,11 +38,21 @@ export default function Couple() {
 
   const trips = useMemo(
     () =>
-      coupleTrips
+      (pkg?.trips ?? [])
         .filter((t) => t.price >= applied[0] && t.price <= applied[1])
         .sort(sorters[sort]),
-    [applied, sort]
+    [pkg, applied, sort]
   )
+
+  if (!pkg) {
+    return (
+      <main className="tp-page tp-missing">
+        <h1>Package not found</h1>
+        <p>This package may have been removed.</p>
+        <a href="/#package" className="cp-add">See all packages</a>
+      </main>
+    )
+  }
 
   const setMin = (v) => setRange([Math.min(Number(v) || 0, max), max])
   const setMax = (v) => setRange([min, Math.max(Number(v) || 0, min)])
@@ -72,7 +85,7 @@ export default function Couple() {
       <nav className="cp-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>›</span>
-        <span className="cp-crumb-current">Couple Package</span>
+        <span className="cp-crumb-current">{pkg.name}</span>
       </nav>
 
       <div className="cp-layout">
@@ -133,7 +146,7 @@ export default function Couple() {
         {/* Results */}
         <section className="cp-results">
           <div className="cp-results-head">
-            <h1>Couple Package</h1>
+            <h1>{pkg.name}</h1>
             <label className="cp-sort">
               <span>Sort By</span>
               <select value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -157,7 +170,7 @@ export default function Couple() {
                 return (
                   <article key={t.id} className="cp-card">
                     <div className="cp-img-wrap">
-                      <a href={`/package/couple/${t.slug}`} tabIndex={-1} aria-hidden="true">
+                      <a href={`/package/${pkg.slug}/${t.slug}`} tabIndex={-1} aria-hidden="true">
                         <img src={t.image} alt="" loading="lazy" />
                       </a>
                       {t.mrp > t.price && <span className="cp-badge">{discount(t)}% off</span>}
@@ -173,7 +186,7 @@ export default function Couple() {
                     </div>
 
                     <h3 className="cp-name">
-                      <a href={`/package/couple/${t.slug}`}>{t.name}</a>
+                      <a href={`/package/${pkg.slug}/${t.slug}`}>{t.name}</a>
                     </h3>
                     <p className="cp-price">
                       <strong>{inr(t.price)}</strong>

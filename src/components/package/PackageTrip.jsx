@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { coupleTrips } from '../../data'
+import { findPackage } from '../../data'
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN')
 
@@ -36,8 +36,10 @@ function Icon({ name }) {
   )
 }
 
-export default function CoupleTrip({ slug }) {
-  const trip = coupleTrips.find((t) => t.slug === slug)
+// One trip page, e.g. /package/couple/lava-lolegaon
+export default function PackageTrip({ pkg: pkgSlug, slug }) {
+  const pkg = findPackage(pkgSlug)
+  const trip = pkg?.trips.find((t) => t.slug === slug)
 
   const [active, setActive] = useState(0)
   const [liked, setLiked] = useState(false)
@@ -49,7 +51,9 @@ export default function CoupleTrip({ slug }) {
       <main className="tp-page tp-missing">
         <h1>Package not found</h1>
         <p>This trip may have been removed.</p>
-        <a href="/package/couple" className="cp-add">See all couple packages</a>
+        <a href={pkg ? `/package/${pkg.slug}` : '/#package'} className="cp-add">
+          {pkg ? `See all ${pkg.name} trips` : 'See all packages'}
+        </a>
       </main>
     )
   }
@@ -77,7 +81,7 @@ export default function CoupleTrip({ slug }) {
       <nav className="cp-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>›</span>
-        <a href="/package/couple">Couple Package</a>
+        <a href={`/package/${pkg.slug}`}>{pkg.name}</a>
         <span>›</span>
         <span className="cp-crumb-current">{trip.name}</span>
       </nav>
@@ -149,7 +153,7 @@ export default function CoupleTrip({ slug }) {
 
           <div className="tp-buttons">
             <a href="/#booking" className="tp-btn tp-btn-outline">Add Seat</a>
-            <a href={`/checkout?trip=${trip.slug}`} className="tp-btn tp-btn-solid">
+            <a href={`/checkout?pkg=${pkg.slug}&trip=${trip.slug}`} className="tp-btn tp-btn-solid">
               Book Now
             </a>
           </div>

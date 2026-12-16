@@ -28,16 +28,6 @@ export const features = [
   { icon: '🧭', title: 'Tour Support', text: 'Sightseeing and car booking by our travel desk.' },
 ]
 
-// Packages shown in the Package section (images live in public/images/package)
-export const packages = [
-  { name: 'Bachelor Plan', image: '/images/package/bachelor.png' },
-  { name: 'Couple Package', image: '/images/package/couple.jpg', link: '/package/couple' },
-  { name: 'Private Corporate Package', image: '/images/package/private-corporate.png' },
-  { name: 'Family Package', image: '/images/package/family.png' },
-  { name: 'Friends Package', image: '/images/package/friends.png' },
-  { name: 'Foreign Package', image: '/images/package/foreign.png' },
-]
-
 // Checkout page settings (/checkout)
 export const checkout = {
   taxRate: 0.05, // 5% tax added to the bill — set to 0 to hide the tax line
@@ -67,11 +57,14 @@ const roomPhotos = [
   '/images/package/images/washroom.jpg',
 ]
 
-// Trips shown on the Couple Package page (/package/couple)
-// Each trip also gets its own page at /package/couple/<slug>
+// ---------- Trips for each package ----------
+// Each package has its own page at /package/<package slug>, and each trip
+// gets its own page at /package/<package slug>/<trip slug>
 // price = offer price, mrp = original price (shown crossed out). Higher id = newer.
 // gallery = photos on the trip page (the first one shows large first)
-export const coupleTrips = [
+
+// Couple Package (/package/couple)
+const coupleTrips = [
   {
     id: 1,
     slug: 'kalimpong-getaway',
@@ -164,6 +157,342 @@ export const coupleTrips = [
     ],
   },
 ]
+
+// Bachelor Plan (/package/bachelor)
+const bachelorTrips = [
+  {
+    id: 1,
+    slug: 'kalimpong-budget-trip',
+    name: 'Kalimpong Budget Trip (BCH) - 2N/3D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 4500,
+    mrp: 5500,
+    highlights: {
+      Duration: '2 Nights / 3 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Per person, on sharing basis',
+      'Advance Booking': '2 weeks in advance / as per room availability',
+      Stay: 'New Rishap Inn Homestay (Sharing room)',
+    },
+    intro: 'A light-on-the-pocket hill break in Kalimpong with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Pickup from NJP / Siliguri and drive up to Kalimpong along the Teesta river. Check in, relax and enjoy an evening bonfire. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Sightseeing', text: 'After breakfast visit Deolo Hill, Durpin Monastery and the local market. Evening BBQ night with music. Overnight stay at the homestay.' },
+      { title: 'Day 3: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'lava-forest-trail',
+    name: 'Lava Forest Trail (BCH) - 3N/4D MAP',
+    image: roomPhotos[1],
+    gallery: roomPhotos,
+    price: 6800,
+    mrp: 8000,
+    highlights: {
+      Duration: '3 Nights / 4 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Per person, on sharing basis',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Stay: 'Homestay (Sharing room)',
+    },
+    intro: 'Forest walks, misty villages and bonfire nights — a 3N/4D bachelor trip with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Pickup from NJP / Siliguri and drive to Kalimpong. Check in and enjoy a bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Lava Excursion', text: 'Drive to Lava through pine forests. Visit Lava Monastery and walk the forest trails. Overnight stay at Lava.' },
+      { title: 'Day 3: Lolegaon Canopy Walk', text: 'Early morning drive to Lolegaon for the canopy walk and Kanchenjunga views. Return to Kalimpong for a BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 3,
+    slug: 'darjeeling-kalimpong',
+    name: 'Darjeeling & Kalimpong (BCH) - 4N/5D MAP',
+    image: roomPhotos[2],
+    gallery: roomPhotos,
+    price: 9500,
+    mrp: 11200,
+    highlights: {
+      Duration: '4 Nights / 5 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Per person, on sharing basis',
+      'Advance Booking': '1 month in advance / as per seat availability',
+      Hotel: 'Budget category',
+    },
+    intro: 'Two hill towns in one trip — Darjeeling and Kalimpong with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Pickup from NJP / Siliguri and drive to Darjeeling. Evening free on the Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Early morning Tiger Hill sunrise, then Batasia Loop and a tea garden visit. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Kalimpong', text: 'After breakfast drive to Kalimpong. Evening bonfire at the homestay. Overnight stay at the homestay.' },
+      { title: 'Day 4: Kalimpong Sightseeing', text: 'Visit Deolo Hill, Durpin Monastery and Pine View Nursery. BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 5: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// Private Corporate Package (/package/private-corporate)
+const corporateTrips = [
+  {
+    id: 1,
+    slug: 'team-offsite-kalimpong',
+    name: 'Team Offsite at Kalimpong (CORP) - 2N/3D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 6200,
+    mrp: 7200,
+    highlights: {
+      Duration: '2 Nights / 3 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 10 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Stay: 'New Rishap Inn Homestay (Private booking)',
+    },
+    intro: 'Take your team away from the desk — a private 2N/3D offsite in the hills with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival & Welcome', text: 'Group pickup from NJP / Siliguri and drive to Kalimpong. Check in, welcome snacks and an evening bonfire for the whole team. Overnight stay at the homestay.' },
+      { title: 'Day 2: Team Day', text: 'Morning team activities at the homestay, then afternoon sightseeing at Deolo Hill and Durpin Monastery. Evening BBQ dinner. Overnight stay at the homestay.' },
+      { title: 'Day 3: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'lava-lolegaon-retreat',
+    name: 'Lava & Lolegaon Retreat (CORP) - 3N/4D MAP',
+    image: roomPhotos[1],
+    gallery: roomPhotos,
+    price: 9800,
+    mrp: 11500,
+    highlights: {
+      Duration: '3 Nights / 4 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 10 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Transport: 'Private vehicles for the full group',
+    },
+    intro: 'A private forest retreat for your company in Lava & Lolegaon with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Group pickup from NJP / Siliguri and drive to Kalimpong. Check in and bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Lava Excursion', text: 'Drive to Lava through pine forests. Visit Lava Monastery and walk the forest trails together. Overnight stay at Lava.' },
+      { title: 'Day 3: Lolegaon Canopy Walk', text: 'Morning canopy walk at Lolegaon with Kanchenjunga views. Return to Kalimpong for a team BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// Family Package (/package/family)
+const familyTrips = [
+  {
+    id: 1,
+    slug: 'kalimpong-family-holiday',
+    name: 'Kalimpong Family Holiday (FAM) - 2N/3D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 5200,
+    mrp: 6000,
+    highlights: {
+      Duration: '2 Nights / 3 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 3 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Stay: 'New Rishap Inn Homestay (Family room)',
+    },
+    intro: 'Easy, relaxed sightseeing for the whole family in Kalimpong with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Pickup from NJP / Siliguri and drive up to Kalimpong along the Teesta river. Check in, home-cooked lunch and a bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Sightseeing', text: 'After breakfast visit Deolo Hill, Durpin Monastery and Pine View Nursery. Return for evening snacks. Overnight stay at the homestay.' },
+      { title: 'Day 3: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'darjeeling-gangtok-family',
+    name: 'Darjeeling & Gangtok Family Tour (FAM) - 5N/6D MAP',
+    image: roomPhotos[2],
+    gallery: roomPhotos,
+    price: 13500,
+    mrp: 15800,
+    highlights: {
+      Duration: '5 Nights / 6 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 3 pax required (price per person)',
+      'Advance Booking': '2 months in advance / as per seat availability',
+      Hotel: 'Standard category (Family room)',
+    },
+    intro: 'Tea gardens, the toy train, Gangtok and our Kalimpong homestay — a 5N/6D family tour with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Pickup from NJP / Siliguri and drive to Darjeeling. Evening free on the Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Tiger Hill sunrise, Batasia Loop, the zoo and a tea garden visit. Toy train ride at own cost. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Gangtok', text: 'After breakfast drive to Gangtok. Evening free at MG Marg. Overnight stay in Gangtok.' },
+      { title: 'Day 4: Gangtok Sightseeing', text: 'Visit Rumtek Monastery, Banjhakri Falls and the ropeway (at own cost). Overnight stay in Gangtok.' },
+      { title: 'Day 5: Gangtok to Kalimpong', text: 'Drive to Kalimpong and check in at the homestay. Family bonfire and BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 6: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 3,
+    slug: 'family-homestay-stay',
+    name: 'Family Homestay Stay (FAM) - 2N/3D MAP',
+    image: roomPhotos[3],
+    gallery: roomPhotos,
+    price: 3900,
+    mrp: 4500,
+    highlights: {
+      Duration: '2 Nights / 3 Days',
+      'Starting & Ending Point': 'Kalimpong',
+      'Group Size': 'Minimum 3 pax required (price per person)',
+      'Advance Booking': 'As per room availability',
+      Stay: 'New Rishap Inn Homestay (Family room)',
+    },
+    intro: 'Slow, quiet days together at our homestay in the hills!',
+    days: [
+      { title: 'Day 1: Check-in', text: 'Check in at the homestay, home-cooked lunch and an evening bonfire.' },
+      { title: 'Day 2: Free Day', text: 'Relax with mountain views, take a short nature walk nearby, and end the day with a BBQ night.' },
+      { title: 'Day 3: Check-out', text: 'After breakfast check out.' },
+    ],
+  },
+]
+
+// Friends Package (/package/friends)
+const friendsTrips = [
+  {
+    id: 1,
+    slug: 'bonfire-bbq-weekend',
+    name: 'Bonfire & BBQ Weekend (FRN) - 2N/3D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 4800,
+    mrp: 5600,
+    highlights: {
+      Duration: '2 Nights / 3 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 4 pax required (price per person)',
+      'Advance Booking': '2 weeks in advance / as per room availability',
+      Stay: 'New Rishap Inn Homestay (Sharing room)',
+    },
+    intro: 'Grab your gang for a weekend of bonfires, BBQ and mountain views with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Pickup from NJP / Siliguri and drive to Kalimpong. Check in and kick off with a bonfire night. Overnight stay at the homestay.' },
+      { title: 'Day 2: Sightseeing & BBQ', text: 'After breakfast visit Deolo Hill and Durpin Monastery. Back in the evening for a BBQ night under the stars. Overnight stay at the homestay.' },
+      { title: 'Day 3: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'friends-lava-lolegaon',
+    name: 'Lava & Lolegaon Escape (FRN) - 3N/4D MAP',
+    image: roomPhotos[1],
+    gallery: roomPhotos,
+    price: 7200,
+    mrp: 8400,
+    highlights: {
+      Duration: '3 Nights / 4 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 4 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Stay: 'Homestay (Sharing room)',
+    },
+    intro: 'Forest trails, canopy walks and late-night bonfires — a 3N/4D friends trip with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Pickup from NJP / Siliguri and drive to Kalimpong. Check in and bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Lava Excursion', text: 'Drive to Lava through pine forests. Visit Lava Monastery and walk the forest trails. Overnight stay at Lava.' },
+      { title: 'Day 3: Lolegaon Canopy Walk', text: 'Early morning canopy walk at Lolegaon with Kanchenjunga views. Return to Kalimpong for a BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+  {
+    id: 3,
+    slug: 'friends-darjeeling-gangtok',
+    name: 'Darjeeling & Gangtok Road Trip (FRN) - 4N/5D MAP',
+    image: roomPhotos[2],
+    gallery: roomPhotos,
+    price: 10500,
+    mrp: 12400,
+    highlights: {
+      Duration: '4 Nights / 5 Days',
+      'Starting & Ending Point': 'NJP / Siliguri',
+      'Group Size': 'Minimum 4 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per seat availability',
+      Hotel: 'Standard category',
+    },
+    intro: 'Hit the hill roads together — Darjeeling and Gangtok with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Pickup from NJP / Siliguri and drive to Darjeeling. Evening free on the Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Tiger Hill sunrise, Batasia Loop and a tea garden visit. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Gangtok', text: 'After breakfast drive to Gangtok. Evening out at MG Marg. Overnight stay in Gangtok.' },
+      { title: 'Day 4: Gangtok Sightseeing', text: 'Visit Rumtek Monastery, Banjhakri Falls and the ropeway (at own cost). Overnight stay in Gangtok.' },
+      { title: 'Day 5: Departure', text: 'After breakfast check out and drive back to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// Foreign Package (/package/foreign) — for guests visiting from outside India
+const foreignTrips = [
+  {
+    id: 1,
+    slug: 'himalayan-homestay-experience',
+    name: 'Himalayan Homestay Experience (FGN) - 3N/4D AP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 18500,
+    mrp: 21000,
+    highlights: {
+      Duration: '3 Nights / 4 Days',
+      'Starting & Ending Point': 'Bagdogra Airport (IXB) / NJP',
+      'Group Size': 'Minimum 2 pax required (price per person)',
+      'Advance Booking': '1 month in advance / as per room availability',
+      Documents: 'Passport and valid Indian visa',
+      Stay: 'New Rishap Inn Homestay (Mountain-view room)',
+    },
+    intro: 'Live like a local in the Himalayan hills of Kalimpong with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival', text: 'Pickup from Bagdogra Airport / NJP and scenic drive along the Teesta river to Kalimpong. Welcome tea and bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Culture Day', text: 'Visit Durpin Monastery, Deolo Hill and the local haat (market). Home-cooked local dinner. Overnight stay at the homestay.' },
+      { title: 'Day 3: Nature & Villages', text: 'Visit Pine View Nursery and a nearby village walk with our local guide. Evening BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and drive to Bagdogra Airport / NJP.' },
+    ],
+  },
+  {
+    id: 2,
+    slug: 'darjeeling-sikkim-explorer',
+    name: 'Darjeeling, Sikkim & Kalimpong Explorer (FGN) - 6N/7D AP',
+    image: roomPhotos[2],
+    gallery: roomPhotos,
+    price: 32000,
+    mrp: 36500,
+    highlights: {
+      Duration: '6 Nights / 7 Days',
+      'Starting & Ending Point': 'Bagdogra Airport (IXB) / NJP',
+      'Group Size': 'Minimum 2 pax required (price per person)',
+      'Advance Booking': '2 months in advance / as per seat availability',
+      Documents: 'Passport and valid Indian visa (Sikkim entry permit help by our travel desk)',
+      Hotel: 'Standard category',
+    },
+    intro: 'The best of the Eastern Himalayas — Darjeeling, Gangtok and Kalimpong in one 6N/7D trip with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Pickup from Bagdogra Airport / NJP and drive to Darjeeling. Evening walk on the Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Tiger Hill sunrise, Batasia Loop, Himalayan Mountaineering Institute and a tea estate tour with tasting. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Gangtok', text: 'After breakfast drive to Gangtok. Evening free at MG Marg. Overnight stay in Gangtok.' },
+      { title: 'Day 4: Gangtok Sightseeing', text: 'Visit Rumtek Monastery, Enchey Monastery and Banjhakri Falls. Overnight stay in Gangtok.' },
+      { title: 'Day 5: Gangtok to Kalimpong', text: 'Drive to Kalimpong and check in at the homestay. Bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 6: Kalimpong Sightseeing', text: 'Visit Deolo Hill, Durpin Monastery and Pine View Nursery. Farewell BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 7: Departure', text: 'After breakfast check out and drive to Bagdogra Airport / NJP.' },
+    ],
+  },
+]
+
+// Packages shown in the Package section (images live in public/images/package)
+// slug = the page address: /package/<slug>
+export const packages = [
+  { slug: 'bachelor', name: 'Bachelor Plan', image: '/images/package/bachelor.png', trips: bachelorTrips },
+  { slug: 'couple', name: 'Couple Package', image: '/images/package/couple.jpg', trips: coupleTrips },
+  { slug: 'private-corporate', name: 'Private Corporate Package', image: '/images/package/private-corporate.png', trips: corporateTrips },
+  { slug: 'family', name: 'Family Package', image: '/images/package/family.png', trips: familyTrips },
+  { slug: 'friends', name: 'Friends Package', image: '/images/package/friends.png', trips: friendsTrips },
+  { slug: 'foreign', name: 'Foreign Package', image: '/images/package/foreign.png', trips: foreignTrips },
+]
+
+export const findPackage = (slug) => packages.find((p) => p.slug === slug)
 
 // theme: 'hills' | 'forest' | 'tea' | 'road' (sets the card's header colours)
 export const tours = [

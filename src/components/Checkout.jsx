@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { checkout, coupleTrips, indianStates, site } from '../data'
+import { checkout, findPackage, indianStates, site } from '../data'
 
 const inr = (n) => '₹ ' + Math.round(n).toLocaleString('en-IN')
 
@@ -56,7 +56,10 @@ function Field({ label, required, error, className = '', prefix, ...input }) {
 
 export default function Checkout() {
   const params = new URLSearchParams(window.location.search)
-  const trip = coupleTrips.find((t) => t.slug === params.get('trip'))
+  // older links have no pkg, and were all couple trips
+  const pkg = findPackage(params.get('pkg') || 'couple')
+  const trip = pkg?.trips.find((t) => t.slug === params.get('trip'))
+  const tripUrl = trip && `/package/${pkg.slug}/${trip.slug}`
 
   const startQty = Math.min(Math.max(Number(params.get('qty')) || 1, 1), checkout.maxSeats)
   const [qty, setQty] = useState(startQty)
@@ -74,7 +77,7 @@ export default function Checkout() {
       <main className="co-page tp-missing">
         <h1>Your cart is empty</h1>
         <p>Pick a package to book.</p>
-        <a href="/package/couple" className="cp-add">See couple packages</a>
+        <a href="/#package" className="cp-add">See packages</a>
       </main>
     )
   }
@@ -130,7 +133,7 @@ export default function Checkout() {
 
     const lines = [
       `Hello ${site.brand}! I want to book this package:`,
-      `${trip.name}`,
+      `${pkg.name}: ${trip.name}`,
       `Seats: ${qty} × ${inr(trip.price)}`,
       coupon && `Coupon: ${coupon.code} (−${inr(couponOff)})`,
       checkout.taxRate > 0 && `Tax: ${inr(tax)}`,
@@ -148,7 +151,7 @@ export default function Checkout() {
   return (
     <main className="co-page">
       <nav className="co-crumbs" aria-label="Breadcrumb">
-        <a href={`/package/couple/${trip.slug}`}>Package</a>
+        <a href={tripUrl}>Package</a>
         <span>›</span>
         <span>Review Order</span>
       </nav>
@@ -291,9 +294,9 @@ export default function Checkout() {
           <div className="co-box co-item">
             <img src={trip.image} alt="" />
             <div className="co-item-info">
-              <a href={`/package/couple/${trip.slug}`} className="co-item-name">{trip.name}</a>
+              <a href={tripUrl} className="co-item-name">{trip.name}</a>
               <span className="co-muted co-small">{inr(trip.price)} × {qty}</span>
-              <a href="/package/couple" className="co-remove">Remove</a>
+              <a href={`/package/${pkg.slug}`} className="co-remove">Remove</a>
             </div>
             <div className="co-item-right">
               <strong>{inr(itemTotal)}</strong>

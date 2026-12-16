@@ -8,26 +8,32 @@ import Tours from './components/Tours'
 import Booking from './components/Booking'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Couple from './components/package/Couple'
-import CoupleTrip from './components/package/CoupleTrip'
+import PackageList from './components/package/PackageList'
+import PackageTrip from './components/package/PackageTrip'
 import Checkout from './components/Checkout'
 
 // Pages by URL path (anything else shows the home page)
 const pages = {
-  '/package/couple': Couple,
   '/checkout': Checkout,
 }
 
-// Pages with a part of the URL that changes, e.g. /package/couple/lava-lolegaon
-const patterns = [{ match: /^\/package\/couple\/([^/]+)$/, page: CoupleTrip }]
+// Pages with parts of the URL that change, e.g. /package/couple/lava-lolegaon
+// The matched parts are passed to the page as pkg and slug.
+const patterns = [
+  { match: /^\/package\/([^/]+)$/, page: PackageList },
+  { match: /^\/package\/([^/]+)\/([^/]+)$/, page: PackageTrip },
+]
 
 function findPage(path) {
-  if (pages[path]) return { Page: pages[path], slug: null }
+  if (pages[path]) return { Page: pages[path], props: {} }
   for (const p of patterns) {
     const m = path.match(p.match)
-    if (m) return { Page: p.page, slug: decodeURIComponent(m[1]) }
+    if (m) {
+      const [pkg, slug] = m.slice(1).map(decodeURIComponent)
+      return { Page: p.page, props: { pkg, slug } }
+    }
   }
-  return { Page: Home, slug: null }
+  return { Page: Home, props: {} }
 }
 
 function Home() {
@@ -47,12 +53,12 @@ function Home() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  const { Page, slug } = findPage(path)
+  const { Page, props } = findPage(path)
 
   return (
     <>
       <Navbar />
-      <Page slug={slug} />
+      <Page {...props} />
       <Footer />
     </>
   )

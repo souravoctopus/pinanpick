@@ -103,7 +103,7 @@ export function PackageNavbar({ pkg }) {
         <button
           type="button"
           className={user ? 'pkg-nav-icon signed-in' : 'pkg-nav-icon'}
-          aria-label={user ? `Account, signed in as ${user.email}` : 'Sign in'}
+          aria-label={user ? `Account, signed in as ${user.email}` : 'Sign up'}
           onClick={() => setLoginOpen(true)}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">

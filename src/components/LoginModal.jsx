@@ -53,8 +53,8 @@ export default function LoginModal({ onClose }) {
           </>
         ) : (
           <form onSubmit={onSubmit} noValidate>
-            <h2 id="login-title">Sign In</h2>
-            <p className="login-sub">Sign in to add trips to your cart.</p>
+            <h2 id="login-title">Sign Up</h2>
+            <p className="login-sub">Sign Up to save your package</p>
 
             <label>
               Email
@@ -75,14 +75,14 @@ export default function LoginModal({ onClose }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Your password"
-                autoComplete="current-password"
+                autoComplete="new-password"
               />
             </label>
 
             {error && <p className="login-error" role="alert">{error}</p>}
 
             <button type="submit" className="login-submit">
-              Sign In
+              Sign Up
             </button>
           </form>
         )}

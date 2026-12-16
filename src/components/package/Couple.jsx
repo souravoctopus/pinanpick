@@ -157,7 +157,9 @@ export default function Couple() {
                 return (
                   <article key={t.id} className="cp-card">
                     <div className="cp-img-wrap">
-                      <img src={t.image} alt={t.name} loading="lazy" />
+                      <a href={`/package/couple/${t.slug}`} tabIndex={-1} aria-hidden="true">
+                        <img src={t.image} alt="" loading="lazy" />
+                      </a>
                       {t.mrp > t.price && <span className="cp-badge">{discount(t)}% off</span>}
                       <button
                         type="button"
@@ -170,7 +172,9 @@ export default function Couple() {
                       </button>
                     </div>
 
-                    <h3 className="cp-name">{t.name}</h3>
+                    <h3 className="cp-name">
+                      <a href={`/package/couple/${t.slug}`}>{t.name}</a>
+                    </h3>
                     <p className="cp-price">
                       <strong>{inr(t.price)}</strong>
                       {t.mrp > t.price && <s>{inr(t.mrp)}</s>}

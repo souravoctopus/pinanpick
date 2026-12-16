@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { findPackage } from '../../data'
+import { addToCart, useCart } from '../../cart'
 
 // Slider limits for the price filter
 const PRICE_MIN = 0
@@ -33,6 +34,8 @@ export default function PackageList({ pkg: pkgSlug }) {
   const [applied, setApplied] = useState([PRICE_MIN, PRICE_MAX])
   const [sort, setSort] = useState('newest')
   const [liked, setLiked] = useState([])
+  const cart = useCart()
+  const inCart = (tripSlug) => cart.some((i) => i.pkg === pkgSlug && i.trip === tripSlug)
 
   const [min, max] = range
 
@@ -200,7 +203,13 @@ export default function PackageList({ pkg: pkgSlug }) {
                       <strong>{inr(t.price)}</strong>
                       {t.mrp > t.price && <s>{inr(t.mrp)}</s>}
                     </p>
-                    <a href="/#booking" className="cp-add">Add to Cart</a>
+                    {inCart(t.slug) ? (
+                      <a href="/checkout" className="cp-add in-cart">Go to Cart</a>
+                    ) : (
+                      <button type="button" className="cp-add" onClick={() => addToCart(pkg.slug, t.slug)}>
+                        Add to Cart
+                      </button>
+                    )}
                   </article>
                 )
               })}

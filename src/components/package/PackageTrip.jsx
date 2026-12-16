@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { findPackage } from '../../data'
+import { addToCart, useCart } from '../../cart'
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN')
 
@@ -45,6 +46,8 @@ export default function PackageTrip({ pkg: pkgSlug, slug }) {
   const [liked, setLiked] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
+  const cart = useCart()
+  const inCart = cart.some((i) => i.pkg === pkgSlug && i.trip === slug)
 
   if (!trip) {
     return (
@@ -152,7 +155,13 @@ export default function PackageTrip({ pkg: pkgSlug, slug }) {
           )}
 
           <div className="tp-buttons">
-            <a href="/#booking" className="tp-btn tp-btn-outline">Add to Cart</a>
+            {inCart ? (
+              <a href="/checkout" className="tp-btn tp-btn-outline">Go to Cart</a>
+            ) : (
+              <button type="button" className="tp-btn tp-btn-outline" onClick={() => addToCart(pkg.slug, trip.slug)}>
+                Add to Cart
+              </button>
+            )}
             <a href={`/checkout?pkg=${pkg.slug}&trip=${trip.slug}`} className="tp-btn tp-btn-solid">
               Book Now
             </a>

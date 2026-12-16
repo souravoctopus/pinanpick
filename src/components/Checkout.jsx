@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { checkout, findPackage, indianStates, site } from '../data'
+import { removeFromCart, setCartQty, useCart } from '../cart'
 
 const inr = (n) => '₹ ' + Math.round(n).toLocaleString('en-IN')
 
@@ -54,15 +55,21 @@ function Field({ label, required, error, className = '', prefix, ...input }) {
   )
 }
 
+// Turns { pkg, trip, qty } slugs into the package and trip they name
+function resolve({ pkg: pkgSlug, trip: tripSlug, qty }) {
+  const pkg = findPackage(pkgSlug)
+  const trip = pkg?.trips.find((t) => t.slug === tripSlug)
+  return trip && { pkg, trip, qty, url: `/package/${pkg.slug}/${trip.slug}` }
+}
+
 export default function Checkout() {
   const params = new URLSearchParams(window.location.search)
-  // older links have no pkg, and were all couple trips
-  const pkg = findPackage(params.get('pkg') || 'couple')
-  const trip = pkg?.trips.find((t) => t.slug === params.get('trip'))
-  const tripUrl = trip && `/package/${pkg.slug}/${trip.slug}`
+  // "Book Now" links name one trip (?pkg=..&trip=..); /checkout alone shows the cart
+  const bookNow = params.has('trip')
+  const cart = useCart()
 
   const startQty = Math.min(Math.max(Number(params.get('qty')) || 1, 1), checkout.maxSeats)
-  const [qty, setQty] = useState(startQty)
+  const [singleQty, setSingleQty] = useState(startQty)
   const [form, setForm] = useState(empty)
   const [touched, setTouched] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -72,7 +79,12 @@ export default function Checkout() {
   const [coupon, setCoupon] = useState(null)
   const [couponMsg, setCouponMsg] = useState('')
 
-  if (!trip) {
+  const items = bookNow
+    ? // older links have no pkg, and were all couple trips
+      [resolve({ pkg: params.get('pkg') || 'couple', trip: params.get('trip'), qty: singleQty })].filter(Boolean)
+    : cart.map(resolve).filter(Boolean)
+
+  if (items.length === 0) {
     return (
       <main className="co-page tp-missing">
         <h1>Your cart is empty</h1>
@@ -81,6 +93,9 @@ export default function Checkout() {
       </main>
     )
   }
+
+  const setQty = (item, qty) =>
+    bookNow ? setSingleQty(qty) : setCartQty(item.pkg.slug, item.trip.slug, qty)
 
   const errors = validate(form)
   // show an error once the field was left, or after Continue was pressed
@@ -94,12 +109,12 @@ export default function Checkout() {
   const bind = (name) => ({ name, value: form[name], onChange: update, onBlur: blur })
 
   // Bill
-  const itemTotal = trip.price * qty
+  const itemTotal = items.reduce((s, i) => s + i.trip.price * i.qty, 0)
   const couponOff = coupon ? (itemTotal * coupon.off) / 100 : 0
   const afterCoupon = itemTotal - couponOff
   const tax = afterCoupon * checkout.taxRate
   const total = afterCoupon + tax
-  const saved = (trip.mrp - trip.price) * qty + couponOff
+  const saved = items.reduce((s, i) => s + (i.trip.mrp - i.trip.price) * i.qty, 0) + couponOff
 
   const applyCoupon = (e) => {
     e.preventDefault()
@@ -132,9 +147,8 @@ export default function Checkout() {
       .join(', ')
 
     const lines = [
-      `Hello ${site.brand}! I want to book this package:`,
-      `${pkg.name}: ${trip.name}`,
-      `Seats: ${qty} × ${inr(trip.price)}`,
+      `Hello ${site.brand}! I want to book ${items.length === 1 ? 'this package' : 'these packages'}:`,
+      ...items.map((i) => `${i.pkg.name}: ${i.trip.name}, ${i.qty} seat${i.qty === 1 ? '' : 's'} × ${inr(i.trip.price)}`),
       coupon && `Coupon: ${coupon.code} (−${inr(couponOff)})`,
       checkout.taxRate > 0 && `Tax: ${inr(tax)}`,
       `Total: ${inr(total)}`,
@@ -151,7 +165,7 @@ export default function Checkout() {
   return (
     <main className="co-page">
       <nav className="co-crumbs" aria-label="Breadcrumb">
-        <a href={tripUrl}>Package</a>
+        <a href={items[0].url}>Package</a>
         <span>›</span>
         <span>Review Order</span>
       </nav>
@@ -289,24 +303,35 @@ export default function Checkout() {
 
           <div className="co-sum-head">
             <h2>Items</h2>
-            <span>1 item</span>
+            <span>{items.length} {items.length === 1 ? 'item' : 'items'}</span>
           </div>
-          <div className="co-box co-item">
-            <img src={trip.image} alt="" />
-            <div className="co-item-info">
-              <a href={tripUrl} className="co-item-name">{trip.name}</a>
-              <span className="co-muted co-small">{inr(trip.price)} × {qty}</span>
-              <a href={`/package/${pkg.slug}`} className="co-remove">Remove</a>
-            </div>
-            <div className="co-item-right">
-              <strong>{inr(itemTotal)}</strong>
-              <div className="co-qty">
-                <button type="button" onClick={() => setQty(qty - 1)} disabled={qty <= 1} aria-label="One seat less">−</button>
-                <span aria-live="polite">{qty}</span>
-                <button type="button" onClick={() => setQty(qty + 1)} disabled={qty >= checkout.maxSeats} aria-label="One seat more">+</button>
+          {items.map((item) => {
+            const { pkg, trip, qty } = item
+            return (
+              <div key={item.url} className="co-box co-item">
+                <img src={trip.image} alt="" />
+                <div className="co-item-info">
+                  <a href={item.url} className="co-item-name">{trip.name}</a>
+                  <span className="co-muted co-small">{inr(trip.price)} × {qty}</span>
+                  {bookNow ? (
+                    <a href={`/package/${pkg.slug}`} className="co-remove">Remove</a>
+                  ) : (
+                    <button type="button" className="co-remove" onClick={() => removeFromCart(pkg.slug, trip.slug)}>
+                      Remove
+                    </button>
+                  )}
+                </div>
+                <div className="co-item-right">
+                  <strong>{inr(trip.price * qty)}</strong>
+                  <div className="co-qty">
+                    <button type="button" onClick={() => setQty(item, qty - 1)} disabled={qty <= 1} aria-label="One seat less">−</button>
+                    <span aria-live="polite">{qty}</span>
+                    <button type="button" onClick={() => setQty(item, qty + 1)} disabled={qty >= checkout.maxSeats} aria-label="One seat more">+</button>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            )
+          })}
 
           <div className="co-sum-head">
             <h2>Bill Summary</h2>

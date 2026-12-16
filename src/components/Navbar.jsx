@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { cartCount, useCart } from '../cart'
 
 // Small line icons shown before each link in the mobile menu only
 const navIcons = {
@@ -57,6 +58,7 @@ function Logo() {
 // Navbar for /package/... pages: logo, search, user and cart
 export function PackageNavbar({ pkg }) {
   const [query, setQuery] = useState(new URLSearchParams(window.location.search).get('q') ?? '')
+  const count = cartCount(useCart())
 
   // search runs on the package list page, e.g. /package/couple?q=lava
   const onSearch = (e) => {
@@ -97,12 +99,13 @@ export function PackageNavbar({ pkg }) {
             <path d="M4 21a8 8 0 0 1 16 0" />
           </svg>
         </a>
-        <a href="/checkout" className="pkg-nav-icon" aria-label="Cart">
+        <a href="/checkout" className="pkg-nav-icon pkg-cart" aria-label={`Cart, ${count} ${count === 1 ? 'seat' : 'seats'}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" />
             <circle cx="10" cy="20.5" r="1.3" />
             <circle cx="17" cy="20.5" r="1.3" />
           </svg>
+          {count > 0 && <span className="pkg-cart-count" aria-hidden="true">{count > 99 ? '99+' : count}</span>}
         </a>
       </div>
     </header>

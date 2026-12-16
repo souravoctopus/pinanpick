@@ -28,6 +28,49 @@ export const features = [
   { icon: '🧭', title: 'Tour Support', text: 'Sightseeing and car booking by our travel desk.' },
 ]
 
+// Packages shown in the Package section (images live in public/images/package)
+export const packages = [
+  { name: 'Bachelor Plan', image: '/images/package/bachelor.png' },
+  { name: 'Couple Package', image: '/images/package/couple.jpg', link: '/package/couple' },
+  { name: 'Private Corporate Package', image: '/images/package/private-corporate.png' },
+  { name: 'Family Package', image: '/images/package/family.png' },
+  { name: 'Friends Package', image: '/images/package/friends.png' },
+  { name: 'Foreign Package', image: '/images/package/foreign.png' },
+]
+
+// Trips shown on the Couple Package page (/package/couple)
+// price = offer price, mrp = original price (shown crossed out). Higher id = newer.
+export const coupleTrips = [
+  {
+    id: 1,
+    name: 'Kalimpong Getaway (CPL) - 2N/3D MAP',
+    image: '/images/Kalimpong Sightseeing.png',
+    price: 9800,
+    mrp: 11500,
+  },
+  {
+    id: 2,
+    name: 'Lava & Lolegaon (CPL) - 3N/4D MAP',
+    image: '/images/Lava and Lolegaon .png',
+    price: 14200,
+    mrp: 16800,
+  },
+  {
+    id: 3,
+    name: 'Darjeeling & Gangtok (CPL) - 4N/5D MAP',
+    image: '/images/Darjeeling & Sikkim.png',
+    price: 21500,
+    mrp: 25000,
+  },
+  {
+    id: 4,
+    name: 'Pinenpick Homestay Stay (CPL) - 2N/3D MAP',
+    image: '/images/slide1.png',
+    price: 7600,
+    mrp: 8500,
+  },
+]
+
 // theme: 'hills' | 'forest' | 'tea' | 'road' (sets the card's header colours)
 export const tours = [
   {

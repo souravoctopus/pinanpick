@@ -1,12 +1,12 @@
 import { site, tours } from '../data'
 
 const links = [
-  { href: '#home', label: 'Home' },
-  { href: '#features', label: 'Facilities' },
-  { href: '#pricing', label: 'Price' },
-  { href: '#tours', label: 'Tours' },
-  { href: '#booking', label: 'Book Now' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#home', label: 'Home' },
+  { href: '/#features', label: 'Facilities' },
+  { href: '/#pricing', label: 'Price' },
+  { href: '/#tours', label: 'Tours' },
+  { href: '/#booking', label: 'Book Now' },
+  { href: '/#contact', label: 'Contact' },
 ]
 
 // phone numbers for tel: links (keep only digits and +)
@@ -66,7 +66,7 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Brand */}
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
+            <a href="/#home" className="footer-logo">
               <img src="/images/logo.jpg" alt="Pinenpick logo" />
               <span>{site.brand}</span>
             </a>
@@ -103,7 +103,7 @@ export default function Footer() {
             <ul>
               {tours.map((t) => (
                 <li key={t.name}>
-                  <a href="#tours">{t.name}</a>
+                  <a href="/#tours">{t.name}</a>
                 </li>
               ))}
             </ul>
@@ -148,7 +148,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>© {year} {site.brand}. All rights reserved.</p>
-          <a href="#home" className="back-top">Back to top ↑</a>
+          <a href="/#home" className="back-top">Back to top ↑</a>
         </div>
       </footer>
 

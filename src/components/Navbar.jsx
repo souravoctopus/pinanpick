@@ -10,6 +10,12 @@ const navIcons = {
     </>
   ),
   facilities: <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z" />,
+  package: (
+    <>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
+      <path d="M3 8l9 5 9-5M12 13v8" />
+    </>
+  ),
   price: (
     <>
       <path d="M3 12V4h8l10 10-8 8z" />
@@ -41,7 +47,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <a href="#home" className="logo">
+      <a href="/#home" className="logo">
         <img src="/images/logo.jpg" alt="Pinenpick logo" />
         <span className="logo-text">
           <span className="logo-pine">Pinen</span>
@@ -58,13 +64,14 @@ export default function Navbar() {
       <div className={open ? 'nav-overlay show' : 'nav-overlay'} onClick={() => setOpen(false)} />
 
       <nav className={open ? 'nav-links show' : 'nav-links'} onClick={() => setOpen(false)}>
-        <a href="#home"><NavIcon name="home" />Home</a>
-        <a href="#about"><NavIcon name="about" />About</a>
-        <a href="#features"><NavIcon name="facilities" />Facilities</a>
-        <a href="#pricing"><NavIcon name="price" />Price</a>
-        <a href="#tours"><NavIcon name="tours" />Tours</a>
-        <a href="#contact"><NavIcon name="contact" />Contact</a>
-        <a href="#booking" className="btn btn-small">Book Now</a>
+        <a href="/#home"><NavIcon name="home" />Home</a>
+        <a href="/#about"><NavIcon name="about" />About</a>
+        <a href="/#features"><NavIcon name="facilities" />Facilities</a>
+        <a href="/#package"><NavIcon name="package" />Package</a>
+        <a href="/#pricing"><NavIcon name="price" />Price</a>
+        <a href="/#tours"><NavIcon name="tours" />Tours</a>
+        <a href="/#contact"><NavIcon name="contact" />Contact</a>
+        <a href="/#booking" className="btn btn-small">Book Now</a>
       </nav>
     </header>
   )

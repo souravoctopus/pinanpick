@@ -46,6 +46,54 @@ export const indianStates = [
   'West Bengal',
 ]
 
+// Sections shown at the end of every trip page.
+// SAMPLE TEXT: check it against how you really work before going live.
+// To give one trip different text, add the same key to that trip,
+// e.g. included: ['...', '...'] — the trip's own list replaces this one.
+export const tripPolicies = {
+  included: [
+    'Accommodation on twin / double sharing basis',
+    'Daily breakfast and dinner (MAP plan)',
+    'Pickup and drop from NJP / Siliguri',
+    'All sightseeing by private vehicle as per the itinerary',
+    'Driver allowance, fuel, parking and toll charges',
+    'Evening bonfire at the homestay (weather permitting)',
+  ],
+  notIncluded: [
+    'Train or air tickets to NJP / Siliguri',
+    'Lunch and any meals not mentioned above',
+    'Entry fees, camera fees and guide charges at sightseeing spots',
+    'Personal expenses such as laundry, phone calls and tips',
+    'Travel insurance',
+    'Extra costs caused by landslides, roadblocks or weather',
+    'Anything not listed under "What\'s Included"',
+  ],
+  booking: [
+    'Choose your trip and click Book Now, or message us on WhatsApp.',
+    'We confirm room and car availability for your dates on WhatsApp.',
+    'Pay 30% of the package cost as advance to confirm the booking.',
+    'Pay the remaining amount at least 7 days before the trip starts.',
+    'Payment by UPI, bank transfer or cash at our Kolkata office.',
+    'Carry a valid photo ID for every guest (Aadhaar, Voter ID, Passport or Driving Licence).',
+  ],
+  cancellation: [
+    '30 days or more before the trip: 90% of the amount paid is refunded.',
+    '15 to 29 days before the trip: 50% of the amount paid is refunded.',
+    '7 to 14 days before the trip: 25% of the amount paid is refunded.',
+    'Less than 7 days before the trip, or no-show: no refund.',
+    'Refunds are sent to the original payment method within 7–10 working days.',
+  ],
+  terms: [
+    'Check-in time is 12:00 PM and check-out time is 10:00 AM.',
+    'Rooms and car are subject to availability at the time of booking.',
+    'The itinerary may change because of weather, road or local conditions; we will offer the closest alternative.',
+    'Sightseeing not covered due to roadblocks or bad weather cannot be refunded.',
+    'Guests must look after their own belongings; Pinenpick is not responsible for loss or damage.',
+    'Smoking and alcohol are not allowed inside the rooms or vehicle.',
+    'Children above 5 years are charged as adults.',
+  ],
+}
+
 // Room photos shown in each trip's photo gallery (files in public/images/package/images)
 // The first photo shows large first. To give one trip different photos, replace
 // "gallery: roomPhotos" on that trip with its own list.

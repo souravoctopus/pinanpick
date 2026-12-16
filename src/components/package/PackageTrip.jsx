@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { findPackage } from '../../data'
+import { findPackage, tripPolicies } from '../../data'
 import { addToCart, useCart } from '../../cart'
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN')
@@ -191,6 +191,52 @@ export default function PackageTrip({ pkg: pkgSlug, slug }) {
           )}
         </div>
       </div>
+
+      <TripPolicies trip={trip} />
     </main>
+  )
+}
+
+// What's included / not included, booking, cancellation and terms.
+// Text comes from tripPolicies in data.js; a trip can override any list.
+function TripPolicies({ trip }) {
+  const get = (key) => trip[key] ?? tripPolicies[key] ?? []
+  const sections = [
+    { key: 'booking', title: 'Booking and Payment Process', ordered: true },
+    { key: 'cancellation', title: 'Cancellation Policy' },
+    { key: 'terms', title: 'Terms & Conditions' },
+  ]
+
+  return (
+    <section className="tp-policies">
+      <div className="tp-incl-grid">
+        <div className="tp-card tp-incl">
+          <h2>What's Included</h2>
+          <ul>
+            {get('included').map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+        <div className="tp-card tp-excl">
+          <h2>What's Not Included</h2>
+          <ul>
+            {get('notIncluded').map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      {sections.map(({ key, title, ordered }) => {
+        const items = get(key)
+        if (!items.length) return null
+        const List = ordered ? 'ol' : 'ul'
+        return (
+          <div key={key} className="tp-card tp-policy">
+            <h2>{title}</h2>
+            <List>
+              {items.map((t) => <li key={t}>{t}</li>)}
+            </List>
+          </div>
+        )
+      })}
+    </section>
   )
 }

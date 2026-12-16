@@ -200,7 +200,7 @@ export default function PackageList({ pkg: pkgSlug }) {
                       <strong>{inr(t.price)}</strong>
                       {t.mrp > t.price && <s>{inr(t.mrp)}</s>}
                     </p>
-                    <a href="/#booking" className="cp-add">Add Seat</a>
+                    <a href="/#booking" className="cp-add">Add to Cart</a>
                   </article>
                 )
               })}

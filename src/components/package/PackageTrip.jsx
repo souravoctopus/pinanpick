@@ -152,7 +152,7 @@ export default function PackageTrip({ pkg: pkgSlug, slug }) {
           )}
 
           <div className="tp-buttons">
-            <a href="/#booking" className="tp-btn tp-btn-outline">Add Seat</a>
+            <a href="/#booking" className="tp-btn tp-btn-outline">Add to Cart</a>
             <a href={`/checkout?pkg=${pkg.slug}&trip=${trip.slug}`} className="tp-btn tp-btn-solid">
               Book Now
             </a>

@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { cartCount, useCart } from '../cart'
+import { onOpenLogin, useUser } from '../auth'
+import LoginModal from './LoginModal'
 
 // Small line icons shown before each link in the mobile menu only
 const navIcons = {
@@ -59,6 +61,11 @@ function Logo() {
 export function PackageNavbar({ pkg }) {
   const [query, setQuery] = useState(new URLSearchParams(window.location.search).get('q') ?? '')
   const count = cartCount(useCart())
+  const user = useUser()
+  const [loginOpen, setLoginOpen] = useState(false)
+
+  // Add to Cart asks for the login form when nobody is signed in
+  useEffect(() => onOpenLogin(() => setLoginOpen(true)), [])
 
   // search runs on the package list page, e.g. /package/couple?q=lava
   const onSearch = (e) => {
@@ -93,12 +100,17 @@ export function PackageNavbar({ pkg }) {
       </form>
 
       <div className="pkg-nav-icons">
-        <a href="#" className="pkg-nav-icon" aria-label="Account" onClick={(e) => e.preventDefault()}>
+        <button
+          type="button"
+          className={user ? 'pkg-nav-icon signed-in' : 'pkg-nav-icon'}
+          aria-label={user ? `Account, signed in as ${user.email}` : 'Sign in'}
+          onClick={() => setLoginOpen(true)}
+        >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 21a8 8 0 0 1 16 0" />
           </svg>
-        </a>
+        </button>
         <a href="/checkout" className="pkg-nav-icon pkg-cart" aria-label={`Cart, ${count} ${count === 1 ? 'seat' : 'seats'}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6" />
@@ -108,6 +120,8 @@ export function PackageNavbar({ pkg }) {
           {count > 0 && <span className="pkg-cart-count" aria-hidden="true">{count > 99 ? '99+' : count}</span>}
         </a>
       </div>
+
+      {loginOpen && <LoginModal onClose={() => setLoginOpen(false)} />}
     </header>
   )
 }

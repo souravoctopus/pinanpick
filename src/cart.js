@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { checkout } from './data'
+import { isSignedIn, openLogin } from './auth'
 
 // The cart lives in localStorage, so it survives page loads and is shared
 // by the navbar badge, the package pages and the checkout page.
@@ -44,14 +45,21 @@ export function useCart() {
 const same = (i, pkg, trip) => i.pkg === pkg && i.trip === trip
 const clamp = (n) => Math.min(Math.max(n, 1), checkout.maxSeats)
 
-// Adding a trip that is already in the cart adds one more seat
+// Adding a trip that is already in the cart adds one more seat.
+// Only signed-in users can add; others get an alert and nothing is added.
 export function addToCart(pkg, trip) {
+  if (!isSignedIn()) {
+    alert('Please sign in to add trips to your cart.')
+    openLogin()
+    return false
+  }
   const found = items.find((i) => same(i, pkg, trip))
   save(
     found
       ? items.map((i) => (i === found ? { ...i, qty: clamp(i.qty + 1) } : i))
       : [...items, { pkg, trip, qty: 1 }]
   )
+  return true
 }
 
 export function setCartQty(pkg, trip, qty) {

@@ -41,8 +41,8 @@ export function useUser() {
 
 export const isSignedIn = () => Boolean(user)
 
-export function signIn(email) {
-  save({ email })
+export function signIn(email, name) {
+  save(name ? { email, name } : { email })
 }
 
 export function signOut() {

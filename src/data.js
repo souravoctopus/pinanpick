@@ -124,7 +124,7 @@ const coupleTrips = [
     highlights: {
       Duration: '2 Nights / 3 Days',
       'Starting & Ending Point': 'NJP / Siliguri',
-      'Group Size': 'Minimum 2 pax required',
+      'Group Size': 'Minimum 2 person required',
       'Advance Booking': '1 month in advance / as per room availability',
       Stay: 'New Rishap Inn Homestay (Mountain-view room)',
     },
@@ -146,7 +146,7 @@ const coupleTrips = [
     highlights: {
       Duration: '3 Nights / 4 Days',
       'Starting & Ending Point': 'NJP / Siliguri',
-      'Group Size': 'Minimum 2 pax required',
+      'Group Size': 'Minimum 2 person required',
       'Advance Booking': '1 month in advance / as per room availability',
       Stay: 'Homestay (Standard room)',
     },
@@ -169,7 +169,7 @@ const coupleTrips = [
     highlights: {
       Duration: '4 Nights / 5 Days',
       'Starting & Ending Point': 'NJP / Siliguri',
-      'Group Size': 'Minimum 2 pax required',
+      'Group Size': 'Minimum 2 person required',
       'Advance Booking': '2 months in advance / as per seat availability',
       Hotel: 'Standard category',
     },
@@ -193,7 +193,7 @@ const coupleTrips = [
     highlights: {
       Duration: '2 Nights / 3 Days',
       'Starting & Ending Point': 'Kalimpong',
-      'Group Size': 'Minimum 2 pax required',
+      'Group Size': 'Minimum 2 person required',
       'Advance Booking': 'As per room availability',
       Stay: 'New Rishap Inn Homestay',
     },
@@ -529,6 +529,168 @@ const foreignTrips = [
   },
 ]
 
+// ---------- Monthly Family Group Tours ----------
+// Fixed-date group tours, price per person. SAMPLE TEXT: set real dates and
+// prices before going live. Gallery = room photos + washroom photo.
+const groupHighlights = (duration, extra) => ({
+  Duration: duration,
+  'Starting & Ending Point': 'NJP / Siliguri',
+  'Group Size': 'Fixed family group tour, minimum 8 pax (price per person)',
+  'Advance Booking': '1 month in advance / as per seat availability',
+  ...extra,
+})
+
+// September Family Group Tour (/package/september-family-group-tour)
+const septemberTrips = [
+  {
+    id: 1,
+    slug: 'kalimpong-lava-green-hills',
+    name: 'Kalimpong & Lava Green Hills (SEP) - 3N/4D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 8900,
+    mrp: 10500,
+    highlights: groupHighlights('3 Nights / 4 Days', {
+      'Tour Dates': 'Fixed group departures in September',
+      Stay: 'New Rishap Inn Homestay (Family room)',
+    }),
+    intro: 'See the hills at their greenest after the rains — a September family group tour with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Group pickup from NJP / Siliguri and drive up to Kalimpong along the Teesta river. Check in, home-cooked lunch and a welcome evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Sightseeing', text: 'After breakfast visit Deolo Hill, Durpin Monastery and Pine View Nursery. Evening snacks and a family get-together. Overnight stay at the homestay.' },
+      { title: 'Day 3: Lava Excursion', text: 'Day trip to Lava through misty pine forests. Visit Lava Monastery and walk the forest trails. Return for dinner. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// October Family Group Tour (/package/october-family-group-tour)
+const octoberTrips = [
+  {
+    id: 1,
+    slug: 'puja-special-darjeeling-kalimpong',
+    name: 'Puja Special Darjeeling & Kalimpong (OCT) - 4N/5D MAP',
+    image: roomPhotos[1],
+    gallery: roomPhotos,
+    price: 12500,
+    mrp: 14800,
+    highlights: groupHighlights('4 Nights / 5 Days', {
+      'Tour Dates': 'Fixed group departures in the Puja holidays',
+      Hotel: 'Standard category + New Rishap Inn Homestay (Family room)',
+    }),
+    intro: 'Spend the Puja holidays in the hills — Darjeeling and Kalimpong with the whole family and Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Group pickup from NJP / Siliguri and drive to Darjeeling. Evening free on the Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Tiger Hill sunrise, Batasia Loop, the zoo and a tea garden visit. Toy train ride at own cost. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Kalimpong', text: 'After breakfast drive to Kalimpong and check in at the homestay. Evening bonfire. Overnight stay at the homestay.' },
+      { title: 'Day 4: Kalimpong Sightseeing', text: 'Visit Deolo Hill, Durpin Monastery and Pine View Nursery. Family BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 5: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// November Family Group Tour (/package/november-family-group-tour)
+const novemberTrips = [
+  {
+    id: 1,
+    slug: 'kanchenjunga-view-lolegaon',
+    name: 'Kanchenjunga View Kalimpong & Lolegaon (NOV) - 3N/4D MAP',
+    image: roomPhotos[2],
+    gallery: roomPhotos,
+    price: 9500,
+    mrp: 11200,
+    highlights: groupHighlights('3 Nights / 4 Days', {
+      'Tour Dates': 'Fixed group departures in November',
+      Stay: 'New Rishap Inn Homestay (Mountain-view family room)',
+    }),
+    intro: 'Clear November skies and wide Kanchenjunga views — a family group tour with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Group pickup from NJP / Siliguri and drive to Kalimpong. Check in and enjoy a bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Sightseeing', text: 'After breakfast visit Deolo Hill, Durpin Monastery and the local market. Overnight stay at the homestay.' },
+      { title: 'Day 3: Lolegaon Canopy Walk', text: 'Early morning drive to Lolegaon for the canopy walk and Kanchenjunga sunrise views. Back for a family BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// December Family Group Tour (/package/december-family-group-tour)
+const decemberTrips = [
+  {
+    id: 1,
+    slug: 'winter-holiday-darjeeling-kalimpong',
+    name: 'Christmas & New Year Darjeeling & Kalimpong (DEC) - 4N/5D MAP',
+    image: roomPhotos[3],
+    gallery: roomPhotos,
+    price: 13900,
+    mrp: 16500,
+    highlights: groupHighlights('4 Nights / 5 Days', {
+      'Tour Dates': 'Fixed group departures for Christmas and New Year',
+      Hotel: 'Standard category + New Rishap Inn Homestay (Family room)',
+      'Carry Along': 'Heavy woollens — nights are cold in December',
+    }),
+    intro: 'Celebrate Christmas and New Year in the hills with bonfires and mountain views — with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Darjeeling', text: 'Group pickup from NJP / Siliguri and drive to Darjeeling. Evening on the festive Mall Road. Overnight stay in Darjeeling.' },
+      { title: 'Day 2: Darjeeling Sightseeing', text: 'Tiger Hill sunrise, Batasia Loop and a tea garden visit. Overnight stay in Darjeeling.' },
+      { title: 'Day 3: Darjeeling to Kalimpong', text: 'After breakfast drive to Kalimpong and check in at the homestay. Evening bonfire. Overnight stay at the homestay.' },
+      { title: 'Day 4: Kalimpong Sightseeing', text: 'Visit Deolo Hill and Durpin Monastery. Festive family BBQ and bonfire night. Overnight stay at the homestay.' },
+      { title: 'Day 5: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// January Family Group Tour (/package/january-family-group-tour)
+const januaryTrips = [
+  {
+    id: 1,
+    slug: 'snow-gangtok-kalimpong',
+    name: 'Snow Trip Gangtok & Kalimpong (JAN) - 5N/6D MAP',
+    image: roomPhotos[0],
+    gallery: roomPhotos,
+    price: 15500,
+    mrp: 18200,
+    highlights: groupHighlights('5 Nights / 6 Days', {
+      'Tour Dates': 'Fixed group departures in January',
+      Hotel: 'Standard category + New Rishap Inn Homestay (Family room)',
+      Documents: 'Photo ID for every guest (needed for Tsomgo Lake permit)',
+    }),
+    intro: 'Chase the snow at Tsomgo Lake and warm up at our Kalimpong homestay — a January family group tour with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Gangtok', text: 'Group pickup from NJP / Siliguri and drive to Gangtok. Evening free at MG Marg. Overnight stay in Gangtok.' },
+      { title: 'Day 2: Tsomgo Lake & Baba Mandir', text: 'Full-day trip to the snow at Tsomgo Lake and Baba Mandir (subject to permit and road conditions). Overnight stay in Gangtok.' },
+      { title: 'Day 3: Gangtok Sightseeing', text: 'Visit Rumtek Monastery, Banjhakri Falls and the ropeway (at own cost). Overnight stay in Gangtok.' },
+      { title: 'Day 4: Gangtok to Kalimpong', text: 'Drive to Kalimpong and check in at the homestay. Bonfire evening. Overnight stay at the homestay.' },
+      { title: 'Day 5: Kalimpong Sightseeing', text: 'Visit Deolo Hill, Durpin Monastery and Pine View Nursery. Family BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 6: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
+// February Family Group Tour (/package/february-family-group-tour)
+const februaryTrips = [
+  {
+    id: 1,
+    slug: 'late-winter-kalimpong-lava',
+    name: 'Late Winter Kalimpong & Lava (FEB) - 3N/4D MAP',
+    image: roomPhotos[1],
+    gallery: roomPhotos,
+    price: 8700,
+    mrp: 10200,
+    highlights: groupHighlights('3 Nights / 4 Days', {
+      'Tour Dates': 'Fixed group departures in February',
+      Stay: 'New Rishap Inn Homestay (Family room)',
+      'Carry Along': 'Warm clothes — mornings and nights are chilly',
+    }),
+    intro: 'Crisp mountain air, clear views and cosy bonfire nights — a February family group tour with Pinenpick!',
+    days: [
+      { title: 'Day 1: Arrival in Kalimpong', text: 'Group pickup from NJP / Siliguri and drive up to Kalimpong. Check in, home-cooked lunch and an evening bonfire. Overnight stay at the homestay.' },
+      { title: 'Day 2: Kalimpong Sightseeing', text: 'After breakfast visit Deolo Hill, Durpin Monastery and Pine View Nursery. Overnight stay at the homestay.' },
+      { title: 'Day 3: Lava Excursion', text: 'Day trip to Lava through pine forests — visit Lava Monastery and the forest trails. Back for a family BBQ night. Overnight stay at the homestay.' },
+      { title: 'Day 4: Departure', text: 'After breakfast check out and group drop to NJP / Siliguri.' },
+    ],
+  },
+]
+
 // Packages shown in the Package section (images live in public/images/package)
 // slug = the page address: /package/<slug>
 export const packages = [
@@ -538,6 +700,13 @@ export const packages = [
   { slug: 'family', name: 'Family Package', image: '/images/package/family.png', trips: familyTrips },
   { slug: 'friends', name: 'Friends Package', image: '/images/package/friends.png', trips: friendsTrips },
   { slug: 'foreign', name: 'Foreign Package', image: '/images/package/foreign.png', trips: foreignTrips },
+  // Monthly family group tours — add each month's trips to its "trips" list
+  { slug: 'september-family-group-tour', name: 'September Family Group Tour', image: '/images/package/september.png', trips: septemberTrips },
+  { slug: 'october-family-group-tour', name: 'October Family Group Tour', image: '/images/package/october.png', trips: octoberTrips },
+  { slug: 'november-family-group-tour', name: 'November Family Group Tour', image: '/images/package/november.png', trips: novemberTrips },
+  { slug: 'december-family-group-tour', name: 'December Family Group Tour', image: '/images/package/december.png', trips: decemberTrips },
+  { slug: 'january-family-group-tour', name: 'January Family Group Tour', image: '/images/package/january.png', trips: januaryTrips },
+  { slug: 'february-family-group-tour', name: 'February Family Group Tour', image: '/images/package/february.png', trips: februaryTrips },
 ]
 
 export const findPackage = (slug) => packages.find((p) => p.slug === slug)

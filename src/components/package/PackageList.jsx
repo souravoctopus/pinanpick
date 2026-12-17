@@ -165,7 +165,11 @@ export default function PackageList({ pkg: pkgSlug }) {
             </label>
           </div>
 
-          {trips.length === 0 ? (
+          {pkg.trips.length === 0 ? (
+            <p className="cp-empty">
+              Trips for this package are coming soon. Contact us to book or ask about dates.
+            </p>
+          ) : trips.length === 0 ? (
             <p className="cp-empty">
               {query ? `No packages match "${query}".` : 'No packages in this price range.'}{' '}
               {query ? (

@@ -374,6 +374,31 @@ button.pkg-nav-icon {
   background: var(--green-dark);
 }
 
+.login-switch {
+  margin-top: 14px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.login-switch strong {
+  color: var(--green);
+}
+
+.login-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
 .login-close {
   position: absolute;
   top: 10px;
@@ -961,12 +986,12 @@ button.pkg-nav-icon {
   overflow: hidden;
   background: #fff;
   padding: 32px 28px;
-  /* red on top, fading to dark maroon at the bottom */
-  background: linear-gradient(180deg, #e3161d 0%, #e3161d 45%, #7a1416 100%);
+  /* green on top, fading to dark green at the bottom */
+  background: linear-gradient(180deg, #157024 0%, #157024 45%, #0b3d14 100%);
   border: none;
   border-radius: 16px;
   text-align: left;
-  box-shadow: 0 8px 24px rgba(122, 20, 22, 0.25);
+  box-shadow: 0 8px 24px rgba(11, 61, 20, 0.25);
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   animation: fadeUp 0.6s ease both;
   animation-delay: calc(var(--i) * 0.08s);
@@ -988,7 +1013,7 @@ button.pkg-nav-icon {
 
 .feature-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 36px rgba(122, 20, 22, 0.4);
+  box-shadow: 0 16px 36px rgba(11, 61, 20, 0.4);
 }
 
 .feature-card:hover::before {
@@ -1031,7 +1056,7 @@ button.pkg-nav-icon {
 
 .feature-card:hover .feature-icon {
   background: #fff;
-  color: #e3161d;
+  color: #157024;
   transform: scale(1.05);
 }
 
@@ -3326,6 +3351,11 @@ button.co-remove {
   padding: 0;
 }
 
+.co-link-remove {
+  color: #d32f2f;
+  font-weight: 700;
+}
+
 .co-coupon-body {
   margin-top: 14px;
 }
@@ -3420,7 +3450,7 @@ button.co-remove {
 
 .co-remove {
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #555;
   text-decoration: none;
   margin-top: 6px;

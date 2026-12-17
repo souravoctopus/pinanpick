@@ -11,7 +11,6 @@ const empty = {
   customerName: '',
   customerMobile: '',
   address1: '',
-  address2: '',
   pincode: '',
   city: '',
   state: '',
@@ -142,7 +141,7 @@ export default function Checkout() {
 
     const guestName = form.sameAsContact ? form.name : form.customerName
     const guestMobile = form.sameAsContact ? form.mobile : form.customerMobile
-    const address = [form.address1, form.address2, `${form.city} - ${form.pincode}`, form.state]
+    const address = [form.address1, `${form.city} - ${form.pincode}`, form.state]
       .filter(Boolean)
       .join(', ')
 
@@ -224,9 +223,6 @@ export default function Checkout() {
             <div className="co-row">
               <Field label="Address Line 1" required error={err('address1')} autoComplete="address-line1" {...bind('address1')} />
             </div>
-            <div className="co-row">
-              <Field label="Address Line 2" autoComplete="address-line2" {...bind('address2')} />
-            </div>
 
             <div className="co-row co-row-3">
               <Field
@@ -296,7 +292,7 @@ export default function Checkout() {
             {coupon && (
               <p className="co-applied">
                 <b>{coupon.code}</b> applied — {coupon.label}
-                <button type="button" className="co-link" onClick={() => setCoupon(null)}>Remove</button>
+                <button type="button" className="co-link co-link-remove" onClick={() => setCoupon(null)}>Remove</button>
               </p>
             )}
           </div>

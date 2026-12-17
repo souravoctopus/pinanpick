@@ -49,7 +49,6 @@ const clamp = (n) => Math.min(Math.max(n, 1), checkout.maxSeats)
 // Only signed-in users can add; others get an alert and nothing is added.
 export function addToCart(pkg, trip) {
   if (!isSignedIn()) {
-    alert('Please sign in to add trips to your cart.')
     openLogin()
     return false
   }

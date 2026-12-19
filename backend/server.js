@@ -7,8 +7,9 @@ require('dotenv').config();
 
 const app = express();
 
+// Vite uses 5174 when 5173 is already taken (e.g. by the admin frontend)
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: ['http://localhost:5173', 'http://localhost:5174']
 }));
 
 app.use(express.json());

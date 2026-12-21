@@ -20,47 +20,45 @@ const Login = () => {
     });
   };
 
- 
-const handleSubmit = async (e) => {
-  e.preventDefault();
 
-  try {
-    const response = await fetch("http://localhost:5000/api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: form.email,
-        password: form.password,
-      }),
-    });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-    const result = await response.json();
+    try {
+      const response = await fetch("http://localhost:5001/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: form.email,
+          password: form.password,
+        }),
+      });
 
-    if (!response.ok) {
-      alert(result.message || "Login failed");
-      return;
+      const result = await response.json();
+
+      if (!response.ok) {
+        alert(result.message || "Login failed");
+        return;
+      }
+
+      if (result.success) {
+        localStorage.setItem(
+          "adminData",
+          JSON.stringify(result.admin)
+        );
+
+        alert("Login successful!");
+
+        navigate("/dashboard");
+      }
+
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Unable to connect to server. Please try again.");
     }
-
-    if (result.success) {
-      // Store authentication data
-      localStorage.setItem("adminToken", result.data.token);
-      localStorage.setItem(
-        "adminData",
-        JSON.stringify(result.data)
-      );
-
-      alert("Login successful!");
-
-      navigate("/dashboard");
-    }
-
-  } catch (error) {
-    console.error("Login error:", error);
-    alert("Unable to connect to server. Please try again.");
-  }
-};
+  };
 
 
   return (

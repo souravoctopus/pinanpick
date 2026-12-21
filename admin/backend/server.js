@@ -8,7 +8,7 @@ require('dotenv').config();
 const app = express();
 
 app.use(cors({
-  origin: 'http://localhost:5174'
+  origin: 'http://localhost:5173'
 }));
 
 app.use(express.json());
@@ -263,51 +263,45 @@ function cleanMobile(value) {
 }
 
 // Login: check email and password
-
-app.post('/api/login', async (req, res) => {
-  const { email, password } = req.body || {};
-
-  const cleanEmail =
-    typeof email === 'string' ? email.trim().toLowerCase() : '';
-
-  if (!cleanEmail || !password) {
-    return res.status(400).json({
-      success: false,
-      message: 'Email and password are required'
-    });
-  }
-
+app.post("/api/login", async (req, res) => {
   try {
-  const result = await pool.query(
-  'SELECT email, password FROM admin WHERE email = $1 AND password = $2',
-  [email, password]
-);
+    const { email, password } = req.body || {};
 
-    const user = result.rows[0];
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and password are required",
+      });
+    }
 
-    if (!user || password !== user.password) {
+    const result = await pool.query(
+      `SELECT id, name, email, password
+       FROM admin
+       WHERE LOWER(TRIM(email)) = LOWER(TRIM($1))
+       AND password = $2
+       LIMIT 1`,
+      [email.trim(), password]
+    );
+
+    if (result.rows.length === 0) {
       return res.status(401).json({
         success: false,
-        message: 'Incorrect email or password'
+        message: "Incorrect email or password",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: 'Login successful',
-      data: {
-        id: user.id,
-        name: user.name,
-        email: user.email
-      }
+      message: "Login successful",
+      admin: result.rows[0]
     });
 
   } catch (error) {
-    console.error('Login error:', error.message);
+    console.error("Login error:", error);
 
     return res.status(500).json({
       success: false,
-      message: 'Could not log you in'
+      message: "Internal server error",
     });
   }
 });
@@ -497,7 +491,7 @@ async function ensureTables() {
   await pool.query('CREATE UNIQUE INDEX IF NOT EXISTS users_mobile_key ON users (mobile)');
 }
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 ensureTables()
   .catch((error) => console.error('Table setup error:', error.message))

@@ -12,7 +12,7 @@ const Navbar = () => {
 
       <div>
         <h5>Admin Dashboard</h5>
-        <p>Welcome back, {adminData.full_name || "Admin"}!</p>
+        <p>Welcome back, {adminData.name || "Admin"}!</p>
       </div>
 
       <div className="navbar-profile">
@@ -23,7 +23,7 @@ const Navbar = () => {
         <div className="profile-info">
           <UserCircle size={35} />
           <div>
-            <strong>{adminData.full_name || "Admin"}</strong>
+            <strong>{adminData.name || "Admin"}</strong>
             <small>Administrator</small>
           </div>
         </div>

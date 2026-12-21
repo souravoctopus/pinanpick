@@ -1,4 +1,3 @@
-
 import {
   Package,
   CalendarCheck,
@@ -12,9 +11,6 @@ import AdminLayout from "../layouts/AdminLayout";
 import "./Dashboard.css";
 
 const Dashboard = () => {
-
-  // Temporary sample data.
-  // Later we will fetch these values from PostgreSQL API.
 
   const stats = [
     {

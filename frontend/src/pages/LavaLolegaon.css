@@ -1,0 +1,345 @@
+
+.lava-page {
+  font-family: Arial, sans-serif;
+  color: #25332b;
+  background: #fff;
+}
+
+.lava-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Hero */
+
+.lava-hero {
+  padding: 120px 0 60px; /* top space clears the fixed navbar */
+  min-height: 580px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.35)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800")
+    center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.lava-hero-overlay {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.lava-tag,
+.lava-subtitle {
+  color: #3b9364;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lava-hero .lava-tag {
+  color: #d9f5df;
+}
+
+.lava-hero h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  margin: 18px 0;
+  font-weight: 800;
+}
+
+.lava-hero p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.lava-hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.lava-btn {
+  display: inline-block;
+  background: #287c4c;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.lava-btn:hover {
+  background: #185b35;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* Common sections */
+
+.lava-section {
+  padding: 85px 0;
+}
+
+.lava-section h2,
+.lava-heading h2,
+.lava-highlights h2 {
+  font-size: 35px;
+  margin: 15px 0 25px;
+  color: #203d2b;
+}
+
+.lava-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.lava-about p {
+  color: #69736c;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.lava-about img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Highlights */
+
+.lava-highlights {
+  background: #f2f7f2;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.lava-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.lava-highlight {
+  padding: 30px 18px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.lava-highlight span {
+  font-size: 38px;
+}
+
+.lava-highlight h3 {
+  font-size: 19px;
+  margin: 15px 0 10px;
+}
+
+.lava-highlight p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Sightseeing */
+
+.lava-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.lava-place-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.lava-place-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.09);
+  transition: 0.3s;
+}
+
+.lava-place-card:hover {
+  transform: translateY(-7px);
+}
+
+.lava-place-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.lava-place-content {
+  padding: 20px;
+}
+
+.lava-place-content h3 {
+  font-size: 19px;
+  color: #244a32;
+}
+
+.lava-place-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Itinerary */
+
+.lava-itinerary {
+  background: #f5f8f5;
+  padding: 85px 0;
+}
+
+.lava-timeline {
+  max-width: 850px;
+  margin: auto;
+}
+
+.lava-day {
+  display: flex;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 18px;
+  background: white;
+  border-radius: 9px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.lava-day-number {
+  min-width: 85px;
+  color: #287c4c;
+  font-weight: 800;
+}
+
+.lava-day-content h3 {
+  margin: 0 0 10px;
+  color: #244a32;
+}
+
+.lava-day-content p {
+  color: #777;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Package */
+
+.lava-package-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.lava-package-box {
+  padding: 30px;
+  border: 1px solid #e3e9e3;
+  border-radius: 10px;
+}
+
+.lava-package-box h3 {
+  color: #287c4c;
+  margin-bottom: 20px;
+}
+
+.lava-package-box ul {
+  padding-left: 20px;
+}
+
+.lava-package-box li {
+  padding: 9px 0;
+  color: #68736b;
+}
+
+.lava-booking {
+  background: #eaf3eb;
+  padding: 35px;
+  border-radius: 12px;
+  margin-top: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.lava-booking h2 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.lava-booking p {
+  color: #68736b;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .lava-highlight-grid,
+  .lava-place-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lava-about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .lava-hero {
+    min-height: 500px;
+  }
+
+  .lava-hero-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .lava-section {
+    padding: 55px 0;
+  }
+
+  .lava-section h2,
+  .lava-heading h2,
+  .lava-highlights h2 {
+    font-size: 27px;
+  }
+
+  .lava-highlight-grid,
+  .lava-place-grid,
+  .lava-package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lava-day {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .lava-day-number {
+    min-width: 65px;
+    font-size: 13px;
+  }
+
+  .lava-booking {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lava-about img {
+    height: 260px;
+  }
+}

@@ -1,0 +1,352 @@
+
+.ds-page {
+  font-family: Arial, sans-serif;
+  color: #26372c;
+  background: #fff;
+}
+
+.ds-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Hero */
+
+.ds-hero {
+  padding: 120px 0 60px; /* top space clears the fixed navbar */
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .35)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800")
+    center/cover no-repeat;
+}
+
+.ds-hero-content {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.ds-tag,
+.ds-subtitle {
+  color: #38865a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ds-hero .ds-tag {
+  color: #d8f4df;
+}
+
+.ds-hero h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  font-weight: 800;
+  margin: 18px 0;
+}
+
+.ds-hero p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.ds-hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 30px 0;
+  font-size: 14px;
+}
+
+.ds-btn {
+  display: inline-block;
+  background: #287c4c;
+  color: #fff;
+  padding: 14px 28px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.ds-btn:hover {
+  background: #185b35;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* Common sections */
+
+.ds-section {
+  padding: 85px 0;
+}
+
+.ds-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ds-section h2,
+.ds-heading h2,
+.ds-highlights h2 {
+  color: #203d2b;
+  font-size: 35px;
+  margin: 15px 0 25px;
+}
+
+/* About */
+
+.ds-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.ds-about p {
+  color: #69736c;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ds-about img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Highlights */
+
+.ds-highlights {
+  background: #f2f7f2;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.ds-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.ds-highlight-card {
+  padding: 30px 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
+}
+
+.ds-highlight-card span {
+  font-size: 38px;
+}
+
+.ds-highlight-card h3 {
+  font-size: 19px;
+  margin: 15px 0 10px;
+}
+
+.ds-highlight-card p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Sightseeing */
+
+.ds-place-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.ds-place-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .09);
+  transition: .3s;
+}
+
+.ds-place-card:hover {
+  transform: translateY(-7px);
+}
+
+.ds-place-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.ds-place-content {
+  padding: 20px;
+}
+
+.ds-place-content h3 {
+  color: #244a32;
+  font-size: 19px;
+}
+
+.ds-place-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Itinerary */
+
+.ds-itinerary {
+  background: #f5f8f5;
+  padding: 85px 0;
+}
+
+.ds-timeline {
+  max-width: 850px;
+  margin: auto;
+}
+
+.ds-day {
+  display: flex;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 18px;
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, .04);
+}
+
+.ds-day-number {
+  min-width: 85px;
+  color: #287c4c;
+  font-weight: 800;
+}
+
+.ds-day-content h3 {
+  color: #244a32;
+  margin: 0 0 10px;
+}
+
+.ds-day-content p {
+  color: #777;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Package */
+
+.ds-package-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.ds-package-box {
+  padding: 30px;
+  border: 1px solid #e3e9e3;
+  border-radius: 10px;
+}
+
+.ds-package-box h3 {
+  color: #287c4c;
+  margin-bottom: 20px;
+}
+
+.ds-package-box ul {
+  padding-left: 20px;
+}
+
+.ds-package-box li {
+  padding: 9px 0;
+  color: #68736b;
+}
+
+/* Booking */
+
+.ds-booking {
+  background: #eaf3eb;
+  padding: 35px;
+  border-radius: 12px;
+  margin-top: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.ds-booking h2 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+
+.ds-booking p {
+  color: #68736b;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .ds-about {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-highlight-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ds-place-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .ds-hero {
+    min-height: 500px;
+  }
+
+  .ds-hero-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ds-section {
+    padding: 55px 0;
+  }
+
+  .ds-section h2,
+  .ds-heading h2,
+  .ds-highlights h2 {
+    font-size: 27px;
+  }
+
+  .ds-highlight-grid,
+  .ds-place-grid,
+  .ds-package-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-day {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .ds-day-number {
+    min-width: 65px;
+    font-size: 13px;
+  }
+
+  .ds-booking {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ds-about img {
+    height: 260px;
+  }
+}

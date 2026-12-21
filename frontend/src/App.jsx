@@ -13,6 +13,10 @@ import PackageList from './components/package/PackageList'
 import PackageTrip from './components/package/PackageTrip'
 import Checkout from './components/Checkout'
 import Orders from './components/Orders'
+import KalimpongSightseeing from './pages/KalimpongSightseeing'
+import LavaLolegaon from './pages/LavaLolegaon'
+import DarjeelingSikkim from './pages/DarjeelingSikkim'
+import PickupDrop from './pages/PickupDrop'
 
 // Pages by URL path (anything else shows the home page)
 const pages = {
@@ -25,6 +29,11 @@ const pages = {
 const patterns = [
   { match: /^\/package\/([^/]+)$/, page: PackageList },
   { match: /^\/package\/([^/]+)\/([^/]+)$/, page: PackageTrip },
+  // Tour pages (linked from the tour cards with `page` in data.js)
+  { match: /^\/tours\/kalimpong-sightseeing$/, page: KalimpongSightseeing },
+  { match: /^\/tours\/lava-lolegaon$/, page: LavaLolegaon },
+  { match: /^\/tours\/darjeeling-sikkim$/, page: DarjeelingSikkim },
+  { match: /^\/tours\/pickup-drop$/, page: PickupDrop },
 ]
 
 function findPage(path) {

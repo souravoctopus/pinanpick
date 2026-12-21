@@ -13,7 +13,9 @@ export default function Tours() {
       <div className="tour-grid">
         {tours.map((tour, index) => {
           const message = `Hi ${site.brand}, I want to know more about the "${tour.name}" tour.`
-          const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
+          const whatsapp = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`
+          // Open the tour's own page if it has one, otherwise WhatsApp in a new tab
+          const link = tour.page ? { href: tour.page } : { href: whatsapp, target: '_blank', rel: 'noreferrer' }
 
           return (
             <article className="tour-card" key={tour.name} style={{ '--i': index }}>
@@ -33,7 +35,7 @@ export default function Tours() {
                   ))}
                 </ul>
 
-                <a className="tour-link" href={url} target="_blank" rel="noreferrer">
+                <a className="tour-link" {...link}>
                   Plan this trip <span aria-hidden="true">→</span>
                 </a>
               </div>

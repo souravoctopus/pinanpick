@@ -8,7 +8,7 @@ require('dotenv').config();
 const app = express();
 
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: 'http://localhost:5174'
 }));
 
 app.use(express.json());
@@ -263,63 +263,54 @@ function cleanMobile(value) {
 }
 
 // Login: check email and password
+
 app.post('/api/login', async (req, res) => {
   const { email, password } = req.body || {};
 
-  const cleanEmail = typeof email === 'string'
-    ? email.trim().toLowerCase()
-    : '';
+  const cleanEmail =
+    typeof email === 'string' ? email.trim().toLowerCase() : '';
 
-  if (!cleanEmail) {
+  if (!cleanEmail || !password) {
     return res.status(400).json({
       success: false,
-      message: 'Enter a valid email address'
-    });
-  }
-
-  if (typeof password !== 'string' || !password) {
-    return res.status(400).json({
-      success: false,
-      message: 'Password is required'
+      message: 'Email and password are required'
     });
   }
 
   try {
-    const result = await pool.query(
-      'SELECT id, name, email, password FROM admin WHERE email = $1',
-      [cleanEmail]
-    );
+  const result = await pool.query(
+  'SELECT email, password FROM admin WHERE email = $1 AND password = $2',
+  [email, password]
+);
 
     const user = result.rows[0];
 
-    if (!user || !(await verifyPassword(password, user.password))) {
+    if (!user || password !== user.password) {
       return res.status(401).json({
         success: false,
         message: 'Incorrect email or password'
       });
     }
 
-    res.json({
+    return res.status(200).json({
       success: true,
-      message: 'Logged in',
+      message: 'Login successful',
       data: {
         id: user.id,
-        full_name: user.name,
-        email: user.email,
-        token: createToken(user.id)
+        name: user.name,
+        email: user.email
       }
     });
 
   } catch (error) {
-    console.error('Database error:', error.message);
+    console.error('Login error:', error.message);
 
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: 'Could not log you in'
     });
   }
 });
-
 
 // Register: create a new user account
 app.post('/api/register', async (req, res) => {
